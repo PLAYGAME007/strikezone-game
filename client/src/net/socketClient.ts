@@ -11,7 +11,8 @@ class SocketClient {
       this.socket.disconnect();
     }
     const token = getStoredToken();
-    this.socket = io('/', {
+    const SOCKET_URL = import.meta.env.VITE_SOCKET_URL || '/';
+    this.socket = io(SOCKET_URL, {
       auth: { token },
       transports: ['websocket', 'polling']
     });
